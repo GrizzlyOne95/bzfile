@@ -76,6 +76,20 @@ jobs:
             }
           }
 
+      # The VC++ runtime is linked in (/MT), so players need no redistributable.
+      - name: Verify no VC++ runtime imports
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $dumpbin = & $vswhere -latest -products * -find "VC\Tools\MSVC\**\Hostx64\x86\dumpbin.exe" | Select-Object -Last 1
+          if (-not $dumpbin) { throw "dumpbin.exe was not found" }
+          foreach ($path in @("Release\bzfile.dll", "Release\bzfile_replace_helper.exe")) {
+            $imports = & $dumpbin /nologo /dependents $path
+            if ($LASTEXITCODE -ne 0 -or -not ($imports -match 'KERNEL32')) { throw "Could not read the imports of $path" }
+            $crt = $imports -match '^\s+(msvcp\d|vcruntime\d|concrt\d|ucrtbase|api-ms-win-crt-)'
+            if ($crt) { throw "$path imports the VC++ runtime: $($crt.Trim() -join ', ')" }
+          }
+
       - name: Test deferred replacement transactions
         shell: pwsh
         run: .\tests\Test-ReplaceHelper.ps1 -HelperPath .\Release\bzfile_replace_helper.exe
