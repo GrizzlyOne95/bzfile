@@ -82,6 +82,11 @@ jobs:
         run: |
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $dumpbin = & $vswhere -latest -products * -find "VC\Tools\MSVC\**\Hostx64\x86\dumpbin.exe" | Select-Object -Last 1
+          # With no RuntimeLibrary, MSBuild uses /MD.
+          foreach ($project in git ls-files '*.vcxproj') {
+            $runtimes = @([regex]::Matches((Get-Content -LiteralPath $project -Raw), '<RuntimeLibrary[^>]*>([^<]*)<') | ForEach-Object { $_.Groups[1].Value })
+            if ($runtimes.Count -eq 0 -or $runtimes -match 'DLL$') { throw "$project does not link the VC++ runtime statically (/MT)" }
+          }
           if (-not $dumpbin) { throw "dumpbin.exe was not found" }
           foreach ($path in @("Release\bzfile.dll", "Release\bzfile_replace_helper.exe")) {
             $imports = & $dumpbin /nologo /dependents $path
