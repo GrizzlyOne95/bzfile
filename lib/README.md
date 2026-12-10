@@ -13,8 +13,8 @@ their own copy of the same core.
 - The headers in `include/` match that project's.
 - The Release library exports the same members and symbols as Extra
   Utilities' build of that project. It is built with the static CRT (`/MT`)
-  to match `bzfile.dll`; Extra Utilities builds it with `/MD`, so the objects
-  are not byte-identical.
+  to match `bzfile.dll`; Extra Utilities built it with `/MD` up to 1.3.5, so
+  the objects are not byte-identical.
 - The exact source commit of each snapshot was not recorded. Rebuilding
   these libraries from source in CI is the open follow-up to audit item P1-1
   (`Docs/CODE_AUDIT_20260927.md`).

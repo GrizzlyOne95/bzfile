@@ -10,8 +10,8 @@ BOOL APIENTRY DllMain(HMODULE,
     switch (ul_reason_for_call)
     {
     case DLL_PROCESS_ATTACH:
-        // No DisableThreadLibraryCalls: the static CRT (/MT) needs the thread
-        // notifications to set up and free its per-thread data.
+        // No DisableThreadLibraryCalls: Microsoft says not to use it in a DLL
+        // linked to the static CRT (/MT).
         break;
     case DLL_PROCESS_DETACH:
         break;
