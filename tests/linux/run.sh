@@ -142,7 +142,7 @@ test_write_policy() {
 # Linux checkouts agree); see GrizzlyOne95/ExtraUtilities#65.
 test_shared_bzr_docs() {
     local -A expected=(
-        [Docs/BZR_LUA_AGENT_REFERENCE.md]=ed560acf91206732bacb173e3b56ddb501db85f84393bc8f2e89b00ca4df6bca
+        [Docs/BZR_LUA_AGENT_REFERENCE.md]=903e6410f3312c59d7b21445d7534f0f2f5399a9d3ccf3755a4c8f7ca861ad53
         [Docs/BZR_PLATFORM_COMPATIBILITY.md]=b9af9f6452996080a046949f3164e102ec8aa4eefaa9d0c4b8d194e52b516fb3
     )
     local hasher doc actual
