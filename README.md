@@ -1,5 +1,9 @@
 # bzfile
 
+<p align="center">
+  <img src="Open_Community_Patch_rel.svg" alt="Open Community Patch" width="500">
+</p>
+
 **Lua file I/O and constrained update staging for Battlezone 98 Redux.** `bzfile.dll` gives mods access to text/binary files, directories, hashes, and version information without granting unrestricted access to the host filesystem. A separate helper can install a verified OpenShim update after Redux exits.
 
 > **Release vs. development (October 24, 2026):** The latest [published release](https://github.com/GrizzlyOne95/bzfile/releases/latest) is **v1.0.0**; `main` identifies as **v1.1.0** and is not yet a tagged release. This README and the linked API reference describe the **v1.1.0 development source**. In particular, v1.0.0 **does not** include the expanded native-file write protections, disabled overwrite toggle, or five-file `StageOpenShimSuiteUpdateV3` API added later. Do not assume those guarantees apply to downloaded v1.0.0 binaries.
